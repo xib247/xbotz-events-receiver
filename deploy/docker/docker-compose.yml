@@ -1,0 +1,19 @@
+services:
+  xbotz-events-receiver:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: xbotz-events-receiver:latest
+    restart: unless-stopped
+    environment:
+      # Must match events_webhook_secret in /webhook. Put it in a .env file
+      # next to this compose file (see ../../.env.example); never commit it.
+      XBOTZ_EVENTS_SECRET: ${XBOTZ_EVENTS_SECRET:?set XBOTZ_EVENTS_SECRET in .env}
+      XBOTZ_EVENTS_PORT: "8320"
+    ports:
+      - "8320:8320"
+    volumes:
+      - xbotz-events-state:/data/state
+
+volumes:
+  xbotz-events-state:

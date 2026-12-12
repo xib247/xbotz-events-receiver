@@ -1,0 +1,9 @@
+.env
+*.env
+!/.env.example
+__pycache__/
+*.pyc
+events.jsonl
+latest.json
+.wrangler/
+node_modules/

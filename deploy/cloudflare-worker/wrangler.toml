@@ -1,0 +1,12 @@
+name = "xbotz-events-receiver"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Create the namespace first:  wrangler kv namespace create EVENTS
+# then paste the returned id below.
+[[kv_namespaces]]
+binding = "EVENTS"
+id = "<your-kv-namespace-id>"
+
+# Set the secret (never commit it):
+#   wrangler secret put XBOTZ_EVENTS_SECRET

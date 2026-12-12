@@ -1,0 +1,20 @@
+[Unit]
+Description=xbotz events-webhook receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust these three paths to where you cloned the repo and keep the secret.
+WorkingDirectory=%h/xbotz-events-receiver
+EnvironmentFile=%h/.config/secrets/xbotz-events-receiver.env
+Environment=XBOTZ_EVENTS_PORT=8320
+Environment=XDG_STATE_HOME=%h/.local/state
+# Fail closed: refuse to start without a secret.
+ExecStartPre=/bin/sh -c 'test -n "$XBOTZ_EVENTS_SECRET"'
+ExecStart=/usr/bin/python3 %h/xbotz-events-receiver/receiver.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
